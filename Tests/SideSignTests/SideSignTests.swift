@@ -98,4 +98,25 @@ struct SideSignTests {
         let decompressed = try reader.readCurrentFile()
         #expect(decompressed == testContent)
     }
+
+    @Test
+    func grandSlamHeadersDefaultsAndLegacyDecoding() throws {
+        let defaults = SideSignHeaders.GrandSlam()
+        #expect(defaults.clientAppName == "Xcode")
+        #expect(defaults.clientBundleID == "com.apple.dt.Xcode")
+
+        let legacyJSON = """
+        {
+            "service": "iCloud",
+            "headerVersion": "1.0.1",
+            "authApp": "com.apple.gs.xcode.auth",
+            "userAgent": "AuthKit/1"
+        }
+        """.data(using: .utf8)!
+
+        let decoded = try JSONDecoder().decode(SideSignHeaders.GrandSlam.self, from: legacyJSON)
+        #expect(decoded.service == "iCloud")
+        #expect(decoded.clientAppName == Constants.GrandSlam.clientAppName)
+        #expect(decoded.clientBundleID == Constants.GrandSlam.clientBundleID)
+    }
 }
