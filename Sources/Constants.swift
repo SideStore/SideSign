@@ -126,8 +126,11 @@ public enum Constants {
     }
 
     public enum Anisette {
-        public static let defaultClientInfo     = AnisetteConstants.defaultClientInfo
-        public static let defaultUserAgent      = AnisetteConstants.defaultUserAgent
+        public static let defaultClientInfo     = "<MacBookPro13,3> <Mac OS X;27.2;26B123> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+        public static let defaultUserAgent      = "akd/1.0 CFNetwork/811.5.4 Darwin/16.7.0"
+        public static let clientAppName    = "Xcode"
+        public static let clientBundleID   = "com.apple.dt.Xcode"
+        public static let defaultSerialNumber  = "C02000000000"
 
         public enum URLs {
             public static let grandSlamLookup   = AnisetteConstants.URLs.grandSlamLookup
