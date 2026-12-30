@@ -322,6 +322,8 @@ public extension DeveloperPortal {
             "X-MMe-Client-Info": anisetteData.clientInfo,
             "Accept": "*/*",
             "User-Agent": h.grandSlam.userAgent,
+            "X-Apple-I-Client-Bundle-Id": "com.SideStore.SideStore",
+            "X-Apple-Client-App-Name": "SideStore",
             "Connection": "close"
         ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
