@@ -72,7 +72,7 @@ jobs:
       matrix:
         include:
           - arch: x86_64
-            os: ubuntu-latest
+            os: ubuntu-24.04
           - arch: aarch64
             os: ubuntu-24.04-arm
     steps:
@@ -311,7 +311,7 @@ jobs:
 
   build-android:
     name: Build Android (${{ matrix.arch }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         include:
