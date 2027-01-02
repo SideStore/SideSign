@@ -33,6 +33,7 @@ public extension DeveloperPortal {
             "pbe": false,
             "prkgen": true,
             "svct": customHeaders.grandSlam.service,
+            "capp": Constants.Anisette.clientAppName,
             "loc": anisetteData.locale,
             "X-Apple-Locale": anisetteData.locale,
             "X-Apple-I-MD": anisetteData.oneTimePassword,
@@ -41,6 +42,8 @@ public extension DeveloperPortal {
             "X-Apple-I-MD-LU": anisetteData.localUserID,
             "X-Apple-I-MD-RINFO": anisetteData.routingInfo,
             "X-Apple-I-SRL-NO": anisetteData.serialNumber,
+            "X-Apple-Client-App-Name": Constants.Anisette.clientAppName,
+            "X-Apple-I-Client-Bundle-Id": Constants.Anisette.clientBundleID,
             "X-Apple-I-Client-Time": anisetteData.clientTime,
             "X-Apple-I-TimeZone": anisetteData.timeZone
         ]
@@ -320,6 +323,8 @@ public extension DeveloperPortal {
         let headers: [String: String] = [
             "Content-Type": "text/x-xml-plist",
             "X-MMe-Client-Info": anisetteData.clientInfo,
+            "X-Apple-Client-App-Name": Constants.Anisette.clientAppName,
+            "X-Apple-I-Client-Bundle-Id": Constants.Anisette.clientBundleID,
             "Accept": "*/*",
             "User-Agent": h.grandSlam.userAgent,
             "Connection": "close"
@@ -918,6 +923,8 @@ public extension DeveloperPortal {
             "X-Apple-I-Client-Time": a.clientTime,
             "X-Apple-Locale": a.locale,
             "X-Apple-I-TimeZone": a.timeZone,
+            "X-Apple-Client-App-Name": Constants.Anisette.clientAppName,
+            "X-Apple-I-Client-Bundle-Id": Constants.Anisette.clientBundleID,
             "Connection": "close"
         ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }

@@ -436,11 +436,22 @@ public final class AnisetteDataManager: @unchecked Sendable {
         let clientInfo = headers?.clientInfo ?? Constants.Anisette.defaultClientInfo
         let client = try await getClient(for: resolvedMode, clientInfo: clientInfo)
 
+        var updatedHeaders = headers ?? AnisetteRequestHeaders()
+        if
+            let serialNumber = headers?.serialNumber,
+            !serialNumber.isEmpty,
+            serialNumber != "0"
+        {
+            updatedHeaders.serialNumber = serialNumber
+        } else {
+            updatedHeaders.serialNumber = Constants.Anisette.defaultSerialNumber
+        }
+
         do {
             let (rawHeaders, newBlob) = try await client.getAnisetteData(
                 identifier: identifier,
                 storage: .memory(existingBlob: existingAdiBlob),
-                headers: headers
+                headers: updatedHeaders
             )
 
             let anisetteData = try Self.validateAndCreateAnisetteData(from: rawHeaders)
