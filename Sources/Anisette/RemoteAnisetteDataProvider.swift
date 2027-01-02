@@ -50,6 +50,15 @@ public struct RemoteAnisetteDataProvider: AnisetteDataProvider, Sendable {
         self.serverURL = serverURL
     }
 
+    // A temporarily unavailable v3 endpoint does not imply that v3 is unsupported.
+    // Preserve the status rather than falling back to a shared legacy identity.
+    static func rejectTransientV3Failure(_ response: HTTPURLResponse) throws {
+        let status = response.safeStatusCode
+        if status == 429 || status == 503 {
+            throw AnisetteError.badServerResponse(statusCode: status, payload: "Service temporarily unavailable. Try again later.")
+        }
+    }
+
     public func getAnisetteHeaders(
         libDir: String,
         provisioningDir: String,
@@ -75,13 +84,16 @@ public struct RemoteAnisetteDataProvider: AnisetteDataProvider, Sendable {
                 postReq.httpBody = try JSONSerialization.data(withJSONObject: payload)
 
                 if let (data, response) = try? await URLSession.shared.data(for: postReq),
-                   let httpResp = response as? HTTPURLResponse, httpResp.isSuccess,
-                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: String] {
-                    if let result = json["result"], result == "GetHeadersError" {
-                        let msg = json["message"] ?? "GetHeadersError"
-                        throw AnisetteError.badServerResponse(statusCode: -1, payload: msg)
+                   let httpResp = response as? HTTPURLResponse {
+                    try Self.rejectTransientV3Failure(httpResp)
+                    if httpResp.isSuccess,
+                       let json = try? JSONSerialization.jsonObject(with: data) as? [String: String] {
+                        if let result = json["result"], result == "GetHeadersError" {
+                            let msg = json["message"] ?? "GetHeadersError"
+                            throw AnisetteError.badServerResponse(statusCode: -1, payload: msg)
+                        }
+                        return try AnisetteDataResponse(from: json)
                     }
-                    return try AnisetteDataResponse(from: json)
                 }
             }
         }
